@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minion Fandom</title>
+  <link rel="stylesheet" href="3bittrio.css" />
+</head>
+<body>
+  <!-- Glowing Banana Banner -->
+  <div class="banana-banner">🍌 BANANA! 🍌</div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <img src="Images/logo.png" alt="Minion Fandom Logo" class="logo"/>
+      <h1 class="site-title">Minion Fandom</h1>
+      <button class="fart-gun-btn" onclick="playFartSound()" onmouseover="playHoverSound()" title="Fart Gun">
+        <img src="Images/fart-gun.png" alt="Fart Gun"/>
+      </button>
+      <button id="music-toggle" onclick="toggleMusic()" title="Toggle Music">🔇</button>
+      <audio id="fart-sound" src="Audio/fart.mp3" preload="auto"></audio>
+      <audio id="hover-sound" src="Audio/hover.mp3" preload="auto"></audio>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main>
+    <section class="character-section">
+      <h2>Meet the Minions</h2>
+      <div class="card-container">
+        <div class="character-card scroll-fade">
+          <img src="Images/kevin.png" alt="Kevin" class="character-img"/>
+          <h3>Kevin</h3>
+          <details>
+            <summary>Facts</summary>
+            <ul>
+              <li>Tallest of the trio</li>
+              <li>Leader-like personality</li>
+              <li>Loves banana smoothies</li>
+            </ul>
+          </details>
+        </div>
+        <div class="character-card scroll-fade">
+          <img src="Images/stuart.png" alt="Stuart" class="character-img"/>
+          <h3>Stuart</h3>
+          <details>
+            <summary>Facts</summary>
+            <ul>
+              <li>One-eyed and playful</li>
+              <li>Loves to play guitar</li>
+              <li>Big fan of video games</li>
+            </ul>
+          </details>
+        </div>
+        <div class="character-card scroll-fade">
+          <img src="Images/bob.png" alt="Bob" class="character-img"/>
+          <h3>Bob</h3>
+          <details>
+            <summary>Facts</summary>
+            <ul>
+              <li>The smallest and cutest</li>
+              <li>Carries a teddy bear named Tim</li>
+              <li>Has two different colored eyes</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section">
+      <h2>Minion Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Prehistoric Times</div>
+          <div class="timeline-content">
+            <p>The minions evolved from single-celled organisms, always searching for the biggest and baddest boss to serve—chaos ensued.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Ancient Civilizations</div>
+          <div class="timeline-content">
+            <p>They served pharaohs and vampires—until mummies, pyramids, and parties ended their reigns quickly!</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Middle Ages</div>
+          <div class="timeline-content">
+            <p>They ran amok in castles, often knocking chairs over in the name of “helpfulness.”</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">1800s – Napoleon & More</div>
+          <div class="timeline-content">
+            <p>Tried serving Bonaparte—until cannon cannonballs sent them flying into hiding.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">1960s – The Trio Rises</div>
+          <div class="timeline-content">
+            <p>Kevin, Stuart, and Bob embarked on a mission… that led them straight to Scarlet Overkill and eventually Gru.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Present Day – Gru Era</div>
+          <div class="timeline-content">
+            <p>Now happily serving Gru—scheming, loving, chaotic, and most importantly… always bananas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2025 3 Bit Trio. All rights reserved.</p>
+  </footer>
+
+  <!-- Background Music (autoplay, loop, initially muted) -->
+  <audio id="background-music" src="Audio/background-music.mp3" autoplay loop muted></audio>
+
+  <!-- JS -->
+  <script>
+    function playFartSound(){
+      const f = document.getElementById('fart-sound');
+      f.currentTime = 0; f.play();
+    }
+    function playHoverSound(){
+      const h = document.getElementById('hover-sound');
+      h.currentTime = 0; h.play();
+    }
+    function toggleMusic(){
+      const m = document.getElementById('background-music');
+      m.muted = !m.muted;
+      document.getElementById('music-toggle').textContent = m.muted ? '🔇' : '🔊';
+    }
+    window.addEventListener('click', () => {
+      const m = document.getElementById('background-music');
+      if(m.muted) { m.muted = false; m.play(); }
+      document.getElementById('music-toggle').textContent = '🔊';
+    }, {once: true});
+
+    /* Scroll-Reveal */
+    document.querySelectorAll('.scroll-fade').forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(30px)';
+    });
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.style.transition = 'transform 0.8s ease, opacity 0.8s ease';
+          e.target.style.opacity = 1;
+          e.target.style.transform = 'translateY(0)';
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.scroll-fade').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
